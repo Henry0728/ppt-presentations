@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 发展趋势</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #000000;
+      color: #ffffff;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    
+    .slides-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 40px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+    
+    .slide.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    
+    .slide-content {
+      max-width: 800px;
+      width: 100%;
+    }
+    
+    h1 {
+      font-size: 64px;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+    
+    h2 {
+      font-size: 48px;
+      font-weight: 600;
+      margin-bottom: 40px;
+      letter-spacing: -0.02em;
+    }
+    
+    .subtitle {
+      font-size: 28px;
+      color: #8e8e93;
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+    
+    .author {
+      font-size: 20px;
+      color: #8e8e93;
+      margin-top: 60px;
+    }
+    
+    .date {
+      font-size: 18px;
+      color: #636366;
+      margin-top: 12px;
+    }
+    
+    ul {
+      list-style: none;
+      margin-top: 40px;
+    }
+    
+    li {
+      font-size: 28px;
+      margin-bottom: 24px;
+      padding-left: 32px;
+      position: relative;
+      line-height: 1.4;
+    }
+    
+    li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #007AFF;
+      font-size: 32px;
+      line-height: 1.4;
+    }
+    
+    .highlight {
+      color: #007AFF;
+      font-weight: 600;
+    }
+    
+    .slide-number {
+      position: absolute;
+      bottom: 40px;
+      right: 40px;
+      font-size: 16px;
+      color: #636366;
+    }
+    
+    .progress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: #333;
+      width: 100%;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: #007AFF;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-hint {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 48px;
+      color: rgba(255,255,255,0.2);
+      cursor: pointer;
+      user-select: none;
+      padding: 20px;
+    }
+    
+    .nav-hint:hover {
+      color: rgba(255,255,255,0.5);
+    }
+    
+    .nav-prev {
+      left: 20px;
+    }
+    
+    .nav-next {
+      right: 20px;
+    }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 42px; }
+      h2 { font-size: 32px; }
+      .subtitle { font-size: 20px; }
+      li { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="slides-container">
+    <div class="nav-hint nav-prev" onclick="prevSlide()">❮</div>
+    <div class="nav-hint nav-next" onclick="nextSlide()">❯</div>
+    
+
+    <!-- Slide 1 -->
+    <div class="slide active" data-slide="1">
+      <div class="slide-content">
+        
+        <h1>AI 发展趋势</h1>
+        <div class="subtitle">2026-2030</div>
+        <div class="author">鞠桦</div>
+        <div class="date">2026 年 3 月 2 日</div>
+        
+      </div>
+      <div class="slide-number">1 / 5</div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide " data-slide="2">
+      <div class="slide-content">
+        
+        <h2>大模型竞争格局</h2>
+        <ul><li>OpenAI GPT-5</li><li>Claude 4</li><li>Gemini 3.0</li><li>通义千问 3.5</li></ul>
+        
+      </div>
+      <div class="slide-number">2 / 5</div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide " data-slide="3">
+      <div class="slide-content">
+        
+        <h2>AI 应用落地</h2>
+        <ul><li>企业级 AI 助手</li><li>代码生成与自动化</li><li>创意内容生产</li><li>医疗与金融应用</li></ul>
+        
+      </div>
+      <div class="slide-number">3 / 5</div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide " data-slide="4">
+      <div class="slide-content">
+        
+        <h2>行业趋势</h2>
+        <ul><li>多模态成为标配</li><li>垂直领域专业化</li><li>边缘 AI 部署</li><li>AI 安全与治理</li></ul>
+        
+      </div>
+      <div class="slide-number">4 / 5</div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide " data-slide="5">
+      <div class="slide-content">
+        
+        <h1 style="text-align: center;">谢谢观看</h1>
+        <div class="subtitle" style="text-align: center;">Q & A</div>
+        
+      </div>
+      <div class="slide-number">5 / 5</div>
+    </div>
+
+    
+    <div class="progress-bar">
+      <div class="progress-fill" style="width: 20%"></div>
+    </div>
+  </div>
+  
+  <script>
+    let currentSlide = 0;
+    const totalSlides = 5;
+    
+    function updateSlide() {
+      document.querySelectorAll('.slide').forEach((slide, index) => {
+        slide.classList.toggle('active', index === currentSlide);
+      });
+      document.querySelector('.progress-fill').style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+    }
+    
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+    
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+    
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D' || e.key === ' ') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        prevSlide();
+      }
+    });
+    
+    // Touch navigation
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+    });
+    
+    document.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].clientX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) {
+          nextSlide();
+        } else {
+          prevSlide();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
